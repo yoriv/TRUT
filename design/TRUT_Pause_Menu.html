@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRUT — Pause Menu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e8430ef8a168b25b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sky-blue': '#5CC8FF',
+        'grass-green': '#48B534',
+        'brick-orange': '#D95B16',
+        'gold-coin': '#F4B41B',
+        'red-scarf': '#D92B2B',
+        'dark-brown-outline': '#3B1E0E',
+        'cream-fill': '#FFF4D6',
+        'bevel-light': '#FFFDF5',
+        'bevel-shadow': '#D4B483',
+        'wood-fill': '#C97A34',
+        'wood-highlight': '#E69B4F',
+        'wood-shadow': '#8C4918',
+        'stone-fill': '#9BA5AE',
+        'stone-highlight': '#CBD3DA',
+        'stone-shadow': '#5D6872',
+        'light-primary': '#9F3C00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C74E04',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#006E02',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8CF877',
+        'light-on-secondary-container': '#007303',
+        'light-tertiary': '#785600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#976D00',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FFF9EE',
+        'light-on-background': '#201B09',
+        'light-surface': '#FFF4D6',
+        'light-on-surface': '#3B1E0E',
+        'light-surface-container': '#F8EDD0',
+        'light-surface-container-high': '#EDE2C5',
+        'light-outline': '#3B1E0E',
+        'light-outline-variant': '#D4B483',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '0px',
+        'md': '0px',
+        'lg': '0px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Press Start 2P"', 'sans-serif'],
+        'headline': ['"Press Start 2P"', 'sans-serif'],
+        'title': ['"Press Start 2P"', 'sans-serif'],
+        'label': ['"Silkscreen"', 'sans-serif'],
+        'body': ['"Silkscreen"', 'sans-serif'],
+        'mono': ['"VT323"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['24px', { lineHeight: '24px', letterSpacing: '1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'sprite-step': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'sprite-step': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'steps(2, end)',
+        'sprite-step': 'steps(2, end)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;family=Silkscreen:wght@400;700&amp;family=VT323&amp;display=swap" rel="stylesheet">
+  <style>
+    .pixel-art {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* Stone tablet with 2-tone stone bevel and hard dark-brown pixel shadow */
+    .pixel-stone-tablet {
+      box-shadow: inset 4px 4px 0 #CBD3DA, inset -4px -4px 0 #5D6872, 6px 6px 0 #3B1E0E;
+    }
+
+    /* Chunky cream panel with 2-tone bevel */
+    .pixel-panel-cream {
+      box-shadow: inset 4px 4px 0 #FFFDF5, inset -4px -4px 0 #D4B483, 4px 4px 0 #3B1E0E;
+    }
+
+    /* Primary wooden-framed cream sign button */
+    .pixel-sign-start {
+      box-shadow: inset 4px 4px 0 #FFFDF5, inset -4px -4px 0 #D4B483, 4px 4px 0 #3B1E0E;
+    }
+    .pixel-sign-start:active {
+      transform: translate(4px, 4px);
+      box-shadow: inset 4px 4px 0 #D4B483, inset -4px -4px 0 #FFFDF5;
+    }
+
+    /* Wooden-sign secondary button */
+    .pixel-sign-wood {
+      box-shadow: inset 4px 4px 0 #E69B4F, inset -4px -4px 0 #8C4918, 4px 4px 0 #3B1E0E;
+    }
+    .pixel-sign-wood:active {
+      transform: translate(4px, 4px);
+      box-shadow: inset 4px 4px 0 #8C4918, inset -4px -4px 0 #E69B4F;
+    }
+
+    @keyframes cursor-blink {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(4px); }
+    }
+    .animate-cursor {
+      animation: cursor-blink 480ms steps(2, end) infinite;
+    }
+
+    .tilt-left-1 { transform: rotate(-1deg); }
+    .tilt-right-1 { transform: rotate(1deg); }
+    .tilt-left-2 { transform: rotate(-0.8deg); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-cursor { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-sky-blue text-dark-brown-outline m-0 p-0">
+  <main class="relative min-h-screen w-full max-w-md mx-auto overflow-hidden flex flex-col justify-between select-none">
+
+    <!-- Dimmed Game Scene Underneath (Background + HUD + Ground Strip) -->
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbSFOhediATinFTzZ_oU-JiCcByYmvZ0wB3nLt7lBWgxzcONqdxHct61a_rIxmDhMwBdb34ky21sC1VWNkG0_VzWrfhMERb26tDOaQkOYFJ4-1NJJ_3DU6eGXnSNScqggq57xvNOsmVfPl_AkAc2t7JaIMLRQoUaiH8lBNuA0qJxtTEMQPFuAmM5pxva-e10gy35qoTbBkHtnQd3mlGzzN913IO8nxfmRBdxvS5EUIxgBPTEL1IN86G1a7" alt="Dimmed sunny sky-blue pixel landscape with clouds, rolling green hills, and distant castle" class="pixel-art absolute inset-0 w-full h-full object-cover object-center z-0 pointer-events-none" data-stitch-original-src="d011eace6d22925f===../../images/snes_sky_hills_bg.jpg">
+
+    <!-- Top HUD Under Dimmer -->
+    <header class="relative z-0 flex items-start justify-between gap-gutter-xs px-gutter-md pt-gutter-lg pointer-events-none" aria-hidden="true">
+      <div class="pixel-panel-cream bg-cream-fill border-4 border-dark-brown-outline rounded-none px-gutter-sm py-gutter-xs flex items-center gap-gutter-xs">
+        <span class="font-mono text-mono-lg text-dark-brown-outline tabular-nums leading-none">014</span>
+      </div>
+      <div class="pixel-sign-wood bg-wood-fill border-4 border-dark-brown-outline rounded-none px-gutter-md py-gutter-xs">
+        <span class="font-headline text-headline-md text-dark-brown-outline tabular-nums leading-none">128M</span>
+      </div>
+      <div class="pixel-panel-cream bg-cream-fill border-4 border-dark-brown-outline rounded-none p-gutter-xs">
+        <svg width="20" height="20" viewBox="0 0 10 10" shape-rendering="crispEdges">
+          <rect x="2" y="1" width="2" height="8" fill="#3B1E0E"></rect>
+          <rect x="6" y="1" width="2" height="8" fill="#3B1E0E"></rect>
+        </svg>
+      </div>
+    </header>
+
+    <!-- Bottom Ground Strip Under Dimmer -->
+    <footer class="relative z-0 w-full border-t-4 border-dark-brown-outline pointer-events-none" aria-hidden="true">
+      <svg viewBox="0 0 195 36" class="w-full h-auto block" shape-rendering="crispEdges" preserveAspectRatio="none">
+        <rect x="0" y="0" width="195" height="2" fill="#73DE61"></rect>
+        <rect x="0" y="2" width="195" height="8" fill="#48B534"></rect>
+        <rect x="0" y="10" width="195" height="26" fill="#8C4918"></rect>
+        <rect x="0" y="10" width="195" height="2" fill="#3B1E0E"></rect>
+      </svg>
+    </footer>
+
+    <!-- Flat Dark-Brown Dimming Scrim (No Blur, No Gradient) -->
+    <div class="absolute inset-0 bg-dark-brown-outline/60 z-10 pointer-events-none" aria-hidden="true"></div>
+
+    <!-- Centered Stone Tablet Pause Window -->
+    <section class="absolute inset-0 z-20 flex items-center justify-center px-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="pixel-stone-tablet relative w-full max-w-xs bg-stone-fill border-4 border-dark-brown-outline rounded-none p-gutter-lg flex flex-col items-center gap-gutter-md">
+
+        <!-- Pixel Stone Crack & Corner Rivet Details -->
+        <svg width="24" height="16" viewBox="0 0 12 8" shape-rendering="crispEdges" aria-hidden="true" class="absolute top-2 left-2 pointer-events-none">
+          <rect x="1" y="1" width="2" height="2" fill="#5D6872"></rect>
+          <rect x="5" y="0" width="1" height="3" fill="#3B1E0E"></rect>
+          <rect x="6" y="3" width="2" height="1" fill="#3B1E0E"></rect>
+          <rect x="7" y="4" width="1" height="2" fill="#CBD3DA"></rect>
+        </svg>
+        <svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" class="absolute top-2 right-2 pointer-events-none">
+          <rect x="4" y="1" width="2" height="2" fill="#5D6872"></rect>
+        </svg>
+
+        <!-- Title Plaque: "PAUSED" -->
+        <header class="pixel-panel-cream tilt-left-1 bg-cream-fill border-4 border-dark-brown-outline rounded-none px-gutter-lg py-gutter-sm mt-gutter-xs">
+          <h1 id="pause-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-brown-outline uppercase tracking-normal">PAUSED</h1>
+        </header>
+
+        <!-- Stacked Wooden-Sign Buttons: RESUME, RETRY, HOME -->
+        <nav class="w-full flex flex-col gap-gutter-sm" aria-label="Pause actions">
+          <!-- Primary: RESUME -->
+          <button id="btn-resume" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="pixel-sign-start tilt-right-1 w-full bg-cream-fill text-dark-brown-outline border-4 border-dark-brown-outline rounded-none px-gutter-md py-gutter-md flex items-center justify-center gap-gutter-sm font-headline text-headline-md uppercase transition-transform duration-state-change ease-state-change cursor-pointer">
+            <svg width="14" height="14" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" class="animate-cursor shrink-0">
+              <rect x="1" y="1" width="2" height="6" fill="#D95B16"></rect>
+              <rect x="3" y="2" width="2" height="4" fill="#D95B16"></rect>
+              <rect x="5" y="3" width="2" height="2" fill="#D95B16"></rect>
+            </svg>
+            <span data-design-text-token="headline-md">RESUME</span>
+          </button>
+
+          <!-- Secondary: RETRY -->
+          <button id="btn-retry" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="pixel-sign-wood tilt-left-2 w-full bg-wood-fill text-dark-brown-outline border-4 border-dark-brown-outline rounded-none px-gutter-md py-gutter-sm flex items-center justify-center font-label text-label-lg uppercase transition-transform duration-state-change ease-state-change cursor-pointer">
+            <span data-design-text-token="label-lg">RETRY</span>
+          </button>
+
+          <!-- Secondary: HOME -->
+          <button id="btn-home" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="pixel-sign-wood tilt-right-1 w-full bg-wood-fill text-dark-brown-outline border-4 border-dark-brown-outline rounded-none px-gutter-md py-gutter-sm flex items-center justify-center font-label text-label-lg uppercase transition-transform duration-state-change ease-state-change cursor-pointer">
+            <span data-design-text-token="label-lg">HOME</span>
+          </button>
+        </nav>
+
+        <!-- Pixel Sound Toggle -->
+        <button id="btn-sound" type="button" aria-pressed="true" class="pixel-panel-cream w-full bg-cream-fill text-dark-brown-outline border-4 border-dark-brown-outline rounded-none px-gutter-md py-gutter-xs flex items-center justify-between cursor-pointer transition-transform duration-state-change ease-state-change">
+          <span class="flex items-center gap-gutter-sm">
+            <!-- Pixel Speaker SVG -->
+            <svg width="20" height="20" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="1" y="4" width="2" height="4" fill="#3B1E0E"></rect>
+              <rect x="3" y="3" width="2" height="6" fill="#3B1E0E"></rect>
+              <rect x="5" y="1" width="2" height="10" fill="#3B1E0E"></rect>
+              <rect x="8" y="4" width="1" height="4" fill="#D95B16"></rect>
+              <rect x="10" y="2" width="1" height="8" fill="#D95B16"></rect>
+            </svg>
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase">SOUND</span>
+          </span>
+          <span id="sound-badge" data-design-text-token="label-md" class="font-label text-label-md bg-light-secondary-container text-dark-brown-outline border-2 border-dark-brown-outline px-gutter-sm py-gutter-xs leading-none uppercase">ON</span>
+        </button>
+
+        <!-- Action Feedback Toast -->
+        <div id="pause-status" role="status" aria-live="polite" class="hidden pixel-panel-cream bg-cream-fill border-4 border-dark-brown-outline rounded-none px-gutter-sm py-gutter-xs">
+          <span id="pause-status-text" data-design-text-token="label-md" class="font-label text-label-md text-dark-brown-outline uppercase">RESUMING...</span>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      var btnSound = document.getElementById('btn-sound');
+      var soundBadge = document.getElementById('sound-badge');
+      var statusEl = document.getElementById('pause-status');
+      var statusText = document.getElementById('pause-status-text');
+      var soundOn = true;
+      var timer = null;
+
+      function showStatus(msg) {
+        if (!statusEl || !statusText) return;
+        statusText.textContent = msg;
+        statusEl.classList.remove('hidden');
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () {
+          statusEl.classList.add('hidden');
+        }, 1800);
+      }
+
+      if (btnSound && soundBadge) {
+        btnSound.addEventListener('click', function () {
+          soundOn = !soundOn;
+          btnSound.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+          soundBadge.textContent = soundOn ? 'ON' : 'OFF';
+          if (soundOn) {
+            soundBadge.classList.remove('bg-stone-highlight');
+            soundBadge.classList.add('bg-light-secondary-container');
+          } else {
+            soundBadge.classList.remove('bg-light-secondary-container');
+            soundBadge.classList.add('bg-stone-highlight');
+          }
+        });
+      }
+
+      var btnResume = document.getElementById('btn-resume');
+      var btnRetry = document.getElementById('btn-retry');
+      var btnHome = document.getElementById('btn-home');
+
+      if (btnResume) btnResume.addEventListener('click', function () { showStatus('RESUMING RUN...'); });
+      if (btnRetry) btnRetry.addEventListener('click', function () { showStatus('RESTARTING...'); });
+      if (btnHome) btnHome.addEventListener('click', function () { showStatus('GOING TO TITLE...'); });
+    })();
+  </script>
+
+
+</body></html>

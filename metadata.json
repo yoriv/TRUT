@@ -1,0 +1,6 @@
+{
+  "name": "TRUT",
+  "description": "A 16-bit one-tap endless runner starring Trut the courier. Run, jump, collect coins, and conquer four pixel-art biomes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

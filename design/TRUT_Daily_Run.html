@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRUT — Daily Run</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e8430ef8a168b25b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sky-blue': '#5CC8FF',
+        'grass-green': '#48B534',
+        'brick-orange': '#D95B16',
+        'gold-coin': '#F4B41B',
+        'red-scarf': '#D92B2B',
+        'dark-brown-outline': '#3B1E0E',
+        'cream-fill': '#FFF4D6',
+        'bevel-light': '#FFFDF5',
+        'bevel-shadow': '#D4B483',
+        'wood-fill': '#C97A34',
+        'wood-highlight': '#E69B4F',
+        'wood-shadow': '#8C4918',
+        'stone-fill': '#9BA5AE',
+        'stone-highlight': '#CBD3DA',
+        'stone-shadow': '#5D6872',
+        'light-primary': '#9F3C00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C74E04',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#006E02',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8CF877',
+        'light-on-secondary-container': '#007303',
+        'light-tertiary': '#785600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#976D00',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FFF9EE',
+        'light-on-background': '#201B09',
+        'light-surface': '#FFF4D6',
+        'light-on-surface': '#3B1E0E',
+        'light-surface-container': '#F8EDD0',
+        'light-surface-container-high': '#EDE2C5',
+        'light-outline': '#3B1E0E',
+        'light-outline-variant': '#D4B483',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '0px',
+        'md': '0px',
+        'lg': '0px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Press Start 2P"', 'sans-serif'],
+        'headline': ['"Press Start 2P"', 'sans-serif'],
+        'title': ['"Press Start 2P"', 'sans-serif'],
+        'label': ['"Silkscreen"', 'sans-serif'],
+        'body': ['"Silkscreen"', 'sans-serif'],
+        'mono': ['"VT323"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['24px', { lineHeight: '24px', letterSpacing: '1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'sprite-step': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'sprite-step': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'steps(2, end)',
+        'sprite-step': 'steps(2, end)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;family=Silkscreen:wght@400;700&amp;family=VT323&amp;display=swap" rel="stylesheet">
+  <style>
+    .pixel-art {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* Notice-board wooden outer frame */
+    .pixel-notice-board {
+      box-shadow: inset 4px 4px 0 #E69B4F, inset -4px -4px 0 #8C4918, 6px 6px 0 #3B1E0E;
+    }
+
+    /* Pinned cream notice sheet & scroll parchment */
+    .pixel-panel-cream {
+      box-shadow: inset 4px 4px 0 #FFFDF5, inset -4px -4px 0 #D4B483, 4px 4px 0 #3B1E0E;
+    }
+
+    /* Wooden plaque */
+    .pixel-plaque-wood {
+      box-shadow: inset 3px 3px 0 #E69B4F, inset -3px -3px 0 #8C4918, 4px 4px 0 #3B1E0E;
+    }
+
+    /* Primary wooden-framed cream sign button */
+    .pixel-sign-start {
+      box-shadow: inset 4px 4px 0 #FFFDF5, inset -4px -4px 0 #D4B483, 6px 6px 0 #3B1E0E;
+    }
+    .pixel-sign-start:active {
+      transform: translate(4px, 4px);
+      box-shadow: inset 4px 4px 0 #D4B483, inset -4px -4px 0 #FFFDF5, 2px 2px 0 #3B1E0E;
+    }
+
+    /* Back button */
+    .pixel-btn-wood {
+      box-shadow: inset 3px 3px 0 #E69B4F, inset -3px -3px 0 #8C4918, 4px 4px 0 #3B1E0E;
+    }
+    .pixel-btn-wood:active {
+      transform: translate(4px, 4px);
+      box-shadow: inset 3px 3px 0 #8C4918, inset -3px -3px 0 #E69B4F;
+    }
+
+    @keyframes cursor-blink {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(4px); }
+    }
+    .animate-cursor {
+      animation: cursor-blink 480ms steps(2, end) infinite;
+    }
+
+    .tilt-left-1 { transform: rotate(-1.2deg); }
+    .tilt-right-1 { transform: rotate(1deg); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-cursor { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-sky-blue text-dark-brown-outline m-0 p-0">
+  <main class="relative min-h-screen w-full max-w-md mx-auto overflow-hidden flex flex-col justify-between px-gutter-md py-gutter-lg select-none">
+
+    <!-- Full-bleed 16-bit Sunny Sky, Pixel Clouds, Rolling Green Hills & Distant Castle -->
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbSFOhediATinFTzZ_oU-JiCcByYmvZ0wB3nLt7lBWgxzcONqdxHct61a_rIxmDhMwBdb34ky21sC1VWNkG0_VzWrfhMERb26tDOaQkOYFJ4-1NJJ_3DU6eGXnSNScqggq57xvNOsmVfPl_AkAc2t7JaIMLRQoUaiH8lBNuA0qJxtTEMQPFuAmM5pxva-e10gy35qoTbBkHtnQd3mlGzzN913IO8nxfmRBdxvS5EUIxgBPTEL1IN86G1a7" alt="Bright sunny sky-blue pixel landscape with white clouds, green rolling hills, and a distant castle" class="pixel-art absolute inset-0 w-full h-full object-cover object-center z-0 pointer-events-none" data-stitch-original-src="d011eace6d22925f===../../images/snes_sky_hills_bg.jpg">
+
+    <!-- Top Header: Back Button + Daily Run Plaque -->
+    <header class="relative z-10 flex items-center justify-between gap-gutter-sm">
+      <button id="btn-back" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to title screen" class="pixel-btn-wood tilt-left-1 bg-wood-fill text-dark-brown-outline border-4 border-dark-brown-outline rounded-none px-gutter-sm py-gutter-xs flex items-center gap-gutter-xs transition-transform duration-state-change ease-state-change cursor-pointer shrink-0">
+        <svg width="14" height="14" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="4" y="1" width="2" height="6" fill="#3B1E0E"></rect>
+          <rect x="2" y="2" width="2" height="4" fill="#3B1E0E"></rect>
+          <rect x="0" y="3" width="2" height="2" fill="#3B1E0E"></rect>
+        </svg>
+        <span data-design-text-token="label-md" class="font-label text-label-md uppercase">BACK</span>
+      </button>
+
+      <div class="pixel-plaque-wood tilt-right-1 bg-wood-fill border-4 border-dark-brown-outline rounded-none px-gutter-md py-gutter-xs">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-brown-outline uppercase">DAILY RUN</span>
+      </div>
+    </header>
+
+    <!-- Notice-Board Panel with Today's Challenge + Flame Streak Badge -->
+    <section class="relative z-10 my-gutter-sm" aria-label="Today&#39;s Challenge">
+      <div class="pixel-notice-board bg-wood-fill border-4 border-dark-brown-outline rounded-none p-gutter-sm">
+        <!-- Notice-Board Top Bar: Label + Flame Streak Counter -->
+        <div class="flex items-center justify-between mb-gutter-xs px-gutter-xs">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="inline-block w-2 h-2 bg-dark-brown-outline" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-brown-outline uppercase">NOTICE BOARD</span>
+          </div>
+
+          <!-- Flame Icon Showing Streak Count -->
+          <div class="bg-cream-fill border-4 border-dark-brown-outline rounded-none px-gutter-sm py-gutter-xs flex items-center gap-gutter-xs" aria-label="5 day streak">
+            <!-- 16-bit Pixel Flame SVG -->
+            <svg width="16" height="18" viewBox="0 0 8 9" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="3" y="0" width="2" height="2" fill="#D92B2B"></rect>
+              <rect x="2" y="2" width="4" height="2" fill="#D92B2B"></rect>
+              <rect x="1" y="4" width="6" height="4" fill="#D95B16"></rect>
+              <rect x="2" y="8" width="4" height="1" fill="#3B1E0E"></rect>
+              <rect x="3" y="4" width="2" height="3" fill="#F4B41B"></rect>
+              <rect x="3" y="6" width="2" height="2" fill="#FFFDF5"></rect>
+            </svg>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-brown-outline tabular-nums uppercase">5 STREAK</span>
+          </div>
+        </div>
+
+        <!-- Pinned Cream Notice Sheet -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-cream-fill border-4 border-dark-brown-outline rounded-none p-gutter-sm flex flex-col gap-gutter-xs" style="box-shadow: inset 3px 3px 0 #FFFDF5, inset -3px -3px 0 #D4B483;">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase">TODAY&#39;S CHALLENGE</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary uppercase">+150 COINS</span>
+          </div>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-brown-outline uppercase">CASTLE RIDGE DASH</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-dark-brown-outline">Reach 1,000m and grab 30 coins in one run.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Top-5 Leaderboard on a Pixel Scroll (Rank, 3-Letter Initials, Score) -->
+    <section class="relative z-10 flex flex-col items-center my-gutter-xs" aria-label="Top 5 Leaderboard">
+      <!-- Top Rolled Scroll Rod -->
+      <div class="w-full flex items-center justify-between px-gutter-xs" aria-hidden="true">
+        <div class="w-4 h-5 bg-wood-fill border-4 border-dark-brown-outline"></div>
+        <div class="flex-1 h-4 bg-bevel-shadow border-y-4 border-dark-brown-outline flex items-center justify-center">
+          <div class="w-full h-1 bg-cream-fill"></div>
+        </div>
+        <div class="w-4 h-5 bg-wood-fill border-4 border-dark-brown-outline"></div>
+      </div>
+
+      <!-- Scroll Parchment Body -->
+      <div class="w-11/12 bg-cream-fill border-x-4 border-dark-brown-outline px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs" style="box-shadow: inset 4px 0 0 #FFFDF5, inset -4px 0 0 #D4B483;">
+        <header class="flex items-center justify-between border-b-4 border-dark-brown-outline pb-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-dark-brown-outline uppercase">TOP 5</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase">SCORE</span>
+        </header>
+
+        <ol class="flex flex-col gap-gutter-xs list-none m-0 p-0">
+          <!-- Rank 1 -->
+          <li class="flex items-center justify-between bg-light-surface-container border-2 border-dark-brown-outline px-gutter-sm py-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="label-md" class="w-6 h-6 bg-gold-coin border-2 border-dark-brown-outline flex items-center justify-center font-label text-label-md text-dark-brown-outline tabular-nums">1</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-brown-outline uppercase">KIP</span>
+            </div>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-dark-brown-outline tabular-nums">1,420</span>
+          </li>
+
+          <!-- Rank 2 -->
+          <li class="flex items-center justify-between bg-light-surface-container border-2 border-dark-brown-outline px-gutter-sm py-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="label-md" class="w-6 h-6 bg-stone-highlight border-2 border-dark-brown-outline flex items-center justify-center font-label text-label-md text-dark-brown-outline tabular-nums">2</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-brown-outline uppercase">MAR</span>
+            </div>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-dark-brown-outline tabular-nums">1,185</span>
+          </li>
+
+          <!-- Rank 3 -->
+          <li class="flex items-center justify-between bg-light-surface-container border-2 border-dark-brown-outline px-gutter-sm py-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="label-md" class="w-6 h-6 bg-wood-highlight border-2 border-dark-brown-outline flex items-center justify-center font-label text-label-md text-dark-brown-outline tabular-nums">3</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-brown-outline uppercase">BEX</span>
+            </div>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-dark-brown-outline tabular-nums">0,960</span>
+          </li>
+
+          <!-- Rank 4 (YOU) -->
+          <li class="flex items-center justify-between bg-light-secondary-container border-4 border-dark-brown-outline px-gutter-sm py-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="label-md" class="w-6 h-6 bg-cream-fill border-2 border-dark-brown-outline flex items-center justify-center font-label text-label-md text-dark-brown-outline tabular-nums">4</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-brown-outline uppercase">YOU</span>
+            </div>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-dark-brown-outline tabular-nums">0,842</span>
+          </li>
+
+          <!-- Rank 5 -->
+          <li class="flex items-center justify-between bg-light-surface-container border-2 border-dark-brown-outline px-gutter-sm py-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="label-md" class="w-6 h-6 bg-cream-fill border-2 border-dark-brown-outline flex items-center justify-center font-label text-label-md text-dark-brown-outline tabular-nums">5</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-brown-outline uppercase">TOB</span>
+            </div>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-dark-brown-outline tabular-nums">0,715</span>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Bottom Rolled Scroll Rod -->
+      <div class="w-full flex items-center justify-between px-gutter-xs" aria-hidden="true">
+        <div class="w-4 h-5 bg-wood-fill border-4 border-dark-brown-outline"></div>
+        <div class="flex-1 h-4 bg-bevel-shadow border-y-4 border-dark-brown-outline flex items-center justify-center">
+          <div class="w-full h-1 bg-cream-fill"></div>
+        </div>
+        <div class="w-4 h-5 bg-wood-fill border-4 border-dark-brown-outline"></div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA: Big Wooden-Sign START RUN Button -->
+    <footer class="relative z-10 flex flex-col items-center gap-gutter-xs pt-gutter-xs">
+      <button id="btn-start-daily" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="pixel-sign-start tilt-left-1 w-full bg-cream-fill text-dark-brown-outline border-4 border-dark-brown-outline rounded-none px-gutter-lg py-gutter-md flex items-center justify-center gap-gutter-sm font-headline text-headline-md uppercase transition-transform duration-state-change ease-state-change cursor-pointer">
+        <svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" class="animate-cursor shrink-0">
+          <rect x="1" y="1" width="2" height="6" fill="#D95B16"></rect>
+          <rect x="3" y="2" width="2" height="4" fill="#D95B16"></rect>
+          <rect x="5" y="3" width="2" height="2" fill="#D95B16"></rect>
+        </svg>
+        <span data-design-text-token="headline-md">START RUN</span>
+      </button>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      var btnStart = document.getElementById('btn-start-daily');
+      if (btnStart) {
+        btnStart.addEventListener('click', function () {
+          var label = btnStart.querySelector('span');
+          if (label) {
+            label.textContent = 'LOADING...';
+            setTimeout(function () {
+              label.textContent = 'START RUN';
+            }, 1200);
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

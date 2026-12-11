@@ -1,0 +1,501 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRUT — Title Screen</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e8430ef8a168b25b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sky-blue': '#5CC8FF',
+        'grass-green': '#48B534',
+        'brick-orange': '#D95B16',
+        'gold-coin': '#F4B41B',
+        'red-scarf': '#D92B2B',
+        'dark-brown-outline': '#3B1E0E',
+        'cream-fill': '#FFF4D6',
+        'bevel-light': '#FFFDF5',
+        'bevel-shadow': '#D4B483',
+        'wood-fill': '#C97A34',
+        'wood-highlight': '#E69B4F',
+        'wood-shadow': '#8C4918',
+        'stone-fill': '#9BA5AE',
+        'stone-highlight': '#CBD3DA',
+        'stone-shadow': '#5D6872',
+        'light-primary': '#9F3C00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C74E04',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#006E02',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8CF877',
+        'light-on-secondary-container': '#007303',
+        'light-tertiary': '#785600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#976D00',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FFF9EE',
+        'light-on-background': '#201B09',
+        'light-surface': '#FFF4D6',
+        'light-on-surface': '#3B1E0E',
+        'light-surface-container': '#F8EDD0',
+        'light-surface-container-high': '#EDE2C5',
+        'light-outline': '#3B1E0E',
+        'light-outline-variant': '#D4B483',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '0px',
+        'md': '0px',
+        'lg': '0px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Press Start 2P"', 'sans-serif'],
+        'headline': ['"Press Start 2P"', 'sans-serif'],
+        'title': ['"Press Start 2P"', 'sans-serif'],
+        'label': ['"Silkscreen"', 'sans-serif'],
+        'body': ['"Silkscreen"', 'sans-serif'],
+        'mono': ['"VT323"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['24px', { lineHeight: '24px', letterSpacing: '1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'sprite-step': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'sprite-step': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'steps(2, end)',
+        'sprite-step': 'steps(2, end)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;family=Silkscreen:wght@400;700&amp;family=VT323&amp;display=swap" rel="stylesheet">
+  <style>
+    .pixel-art {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* Chunky cream panel with 2-tone bevel and hard dark-brown pixel shadow */
+    .pixel-panel-cream {
+      box-shadow: inset 4px 4px 0 #FFFDF5, inset -4px -4px 0 #D4B483, 4px 4px 0 #3B1E0E;
+    }
+
+    /* Wooden sign button with 2-tone wood bevel and hard pixel shadow */
+    .pixel-sign-wood {
+      box-shadow: inset 4px 4px 0 #E69B4F, inset -4px -4px 0 #8C4918, 4px 4px 0 #3B1E0E;
+    }
+    .pixel-sign-wood:active {
+      transform: translate(4px, 4px);
+      box-shadow: inset 4px 4px 0 #8C4918, inset -4px -4px 0 #E69B4F;
+    }
+
+    /* Primary wooden-framed cream sign button */
+    .pixel-sign-start {
+      box-shadow: inset 4px 4px 0 #FFFDF5, inset -4px -4px 0 #D4B483, 6px 6px 0 #3B1E0E;
+    }
+    .pixel-sign-start:active {
+      transform: translate(4px, 4px);
+      box-shadow: inset 4px 4px 0 #D4B483, inset -4px -4px 0 #FFFDF5, 2px 2px 0 #3B1E0E;
+    }
+
+    /* Stepped 16-bit sprite animations (no smooth blur/easing) */
+    @keyframes courier-bob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes cursor-blink {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(4px); }
+    }
+    .animate-courier {
+      animation: courier-bob 320ms steps(2, end) infinite;
+    }
+    .animate-cursor {
+      animation: cursor-blink 480ms steps(2, end) infinite;
+    }
+
+    /* Slight uneven decorative placement for authentic 16-bit charm */
+    .tilt-left-1 { transform: rotate(-1.5deg); }
+    .tilt-right-1 { transform: rotate(1.2deg); }
+    .tilt-left-2 { transform: rotate(-0.8deg); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-courier, .animate-cursor { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-sky-blue text-dark-brown-outline m-0 p-0">
+  <main class="relative min-h-screen w-full max-w-md mx-auto overflow-hidden flex flex-col justify-between px-gutter-md py-gutter-lg select-none">
+
+    <!-- Full-bleed 16-bit Sunny Sky, Pixel Clouds, Rolling Green Hills & Distant Castle -->
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbSFOhediATinFTzZ_oU-JiCcByYmvZ0wB3nLt7lBWgxzcONqdxHct61a_rIxmDhMwBdb34ky21sC1VWNkG0_VzWrfhMERb26tDOaQkOYFJ4-1NJJ_3DU6eGXnSNScqggq57xvNOsmVfPl_AkAc2t7JaIMLRQoUaiH8lBNuA0qJxtTEMQPFuAmM5pxva-e10gy35qoTbBkHtnQd3mlGzzN913IO8nxfmRBdxvS5EUIxgBPTEL1IN86G1a7" alt="Bright sunny sky-blue pixel landscape with white clouds, green rolling hills, flowers, and a distant castle on a hill" class="pixel-art absolute inset-0 w-full h-full object-cover object-center z-0 pointer-events-none" data-stitch-original-src="d011eace6d22925f===../../images/snes_sky_hills_bg.jpg">
+
+    <!-- Top Bar: Gold Coin + Best Score Plaque -->
+    <header class="relative z-10 flex items-start justify-between gap-gutter-sm">
+      <!-- Subtle World Tag -->
+      <div class="pixel-panel-cream tilt-left-1 bg-cream-fill border-4 border-dark-brown-outline rounded-none px-gutter-sm py-gutter-xs flex items-center gap-gutter-xs">
+        <span class="inline-block w-2 h-2 bg-brick-orange border-2 border-dark-brown-outline"></span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-dark-brown-outline uppercase">WORLD 1-1</span>
+      </div>
+
+      <!-- Best Score Plaque with Gold Coin Icon -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="pixel-panel-cream tilt-right-1 bg-cream-fill border-4 border-dark-brown-outline rounded-none px-gutter-sm py-gutter-xs flex items-center gap-gutter-sm">
+        <!-- 16-bit Gold Coin Pixel SVG -->
+        <svg width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true" class="shrink-0">
+          <rect x="3" y="1" width="6" height="1" fill="#3B1E0E"></rect>
+          <rect x="2" y="2" width="1" height="2" fill="#3B1E0E"></rect>
+          <rect x="9" y="2" width="1" height="2" fill="#3B1E0E"></rect>
+          <rect x="1" y="4" width="1" height="4" fill="#3B1E0E"></rect>
+          <rect x="10" y="4" width="1" height="4" fill="#3B1E0E"></rect>
+          <rect x="2" y="8" width="1" height="2" fill="#3B1E0E"></rect>
+          <rect x="9" y="8" width="1" height="2" fill="#3B1E0E"></rect>
+          <rect x="3" y="10" width="6" height="1" fill="#3B1E0E"></rect>
+          <!-- Coin Gold Fill -->
+          <rect x="3" y="2" width="6" height="8" fill="#F4B41B"></rect>
+          <rect x="2" y="4" width="8" height="4" fill="#F4B41B"></rect>
+          <!-- Highlight & Shadow -->
+          <rect x="3" y="3" width="2" height="2" fill="#FFFDF5"></rect>
+          <rect x="5" y="4" width="2" height="4" fill="#9B7000"></rect>
+          <rect x="5" y="4" width="1" height="4" fill="#FFFDF5"></rect>
+        </svg>
+        <div class="flex flex-col leading-none">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase">BEST</span>
+          <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-dark-brown-outline tabular-nums">04,820</span>
+        </div>
+      </article>
+    </header>
+
+    <!-- Center Stage: Giant Stone-Carved "TRUT" Logo + Grass Strip + Running Courier -->
+    <section class="relative z-10 flex flex-col items-center my-gutter-md">
+      <!-- Giant Blocky Stone-Carved "TRUT" Logo with Gold Outline & Small Crack Detail -->
+      <div class="w-full max-w-xs px-gutter-xs" role="img" aria-label="TRUT game title carved in stone with gold outline">
+        <svg viewBox="0 0 160 54" class="w-full h-auto" shape-rendering="crispEdges">
+          <!-- Hard Dark-Brown Drop Shadow Behind Logo -->
+          <g transform="translate(3, 3)" fill="#3B1E0E">
+            <!-- T -->
+            <rect x="4" y="4" width="32" height="12"></rect>
+            <rect x="14" y="16" width="12" height="28"></rect>
+            <!-- R -->
+            <rect x="42" y="2" width="32" height="42"></rect>
+            <!-- U -->
+            <rect x="80" y="5" width="32" height="39"></rect>
+            <!-- T -->
+            <rect x="118" y="3" width="34" height="12"></rect>
+            <rect x="129" y="15" width="12" height="29"></rect>
+          </g>
+
+          <!-- LETTER 1: T (tilted slightly low) -->
+          <g transform="translate(0, 1)">
+            <!-- Dark Brown Outer Ink -->
+            <rect x="2" y="2" width="36" height="14" fill="#3B1E0E"></rect>
+            <rect x="12" y="16" width="16" height="30" fill="#3B1E0E"></rect>
+            <!-- Gold Outline -->
+            <rect x="4" y="4" width="32" height="10" fill="#F4B41B"></rect>
+            <rect x="14" y="14" width="12" height="30" fill="#F4B41B"></rect>
+            <rect x="4" y="4" width="32" height="2" fill="#FFFDF5"></rect>
+            <rect x="4" y="12" width="10" height="2" fill="#9B7000"></rect>
+            <rect x="26" y="12" width="10" height="2" fill="#9B7000"></rect>
+            <!-- Stone Block Inner Fill -->
+            <rect x="6" y="6" width="28" height="6" fill="#9BA5AE"></rect>
+            <rect x="16" y="12" width="8" height="30" fill="#9BA5AE"></rect>
+            <!-- Stone Bevels -->
+            <rect x="6" y="6" width="28" height="2" fill="#CBD3DA"></rect>
+            <rect x="16" y="12" width="2" height="30" fill="#CBD3DA"></rect>
+            <rect x="22" y="12" width="2" height="30" fill="#5D6872"></rect>
+            <rect x="6" y="10" width="10" height="2" fill="#5D6872"></rect>
+            <rect x="24" y="10" width="10" height="2" fill="#5D6872"></rect>
+            <rect x="16" y="40" width="8" height="2" fill="#5D6872"></rect>
+            <!-- Small Stone Crack Detail on T -->
+            <rect x="10" y="6" width="2" height="2" fill="#3B1E0E"></rect>
+            <rect x="12" y="8" width="2" height="2" fill="#3B1E0E"></rect>
+            <rect x="14" y="8" width="2" height="2" fill="#CBD3DA"></rect>
+          </g>
+
+          <!-- LETTER 2: R (slightly higher) -->
+          <g transform="translate(0, -1)">
+            <!-- Dark Brown Outer Ink -->
+            <rect x="40" y="2" width="34" height="44" fill="#3B1E0E"></rect>
+            <!-- Gold Outline -->
+            <rect x="42" y="4" width="30" height="40" fill="#F4B41B"></rect>
+            <rect x="42" y="4" width="30" height="2" fill="#FFFDF5"></rect>
+            <!-- Stone Block Inner Fill -->
+            <rect x="44" y="6" width="26" height="36" fill="#9BA5AE"></rect>
+            <!-- Carve Out R Hole & Leg Gap -->
+            <rect x="52" y="12" width="10" height="8" fill="#3B1E0E"></rect>
+            <rect x="52" y="28" width="10" height="14" fill="#3B1E0E"></rect>
+            <rect x="62" y="22" width="8" height="4" fill="#3B1E0E"></rect>
+            <rect x="64" y="26" width="6" height="2" fill="#F4B41B"></rect>
+            <!-- Stone Bevels -->
+            <rect x="44" y="6" width="26" height="2" fill="#CBD3DA"></rect>
+            <rect x="44" y="6" width="2" height="36" fill="#CBD3DA"></rect>
+            <rect x="68" y="6" width="2" height="16" fill="#5D6872"></rect>
+            <rect x="68" y="28" width="2" height="14" fill="#5D6872"></rect>
+            <rect x="44" y="40" width="8" height="2" fill="#5D6872"></rect>
+            <rect x="62" y="40" width="8" height="2" fill="#5D6872"></rect>
+            <!-- Prominent Small Crack Detail on R -->
+            <rect x="64" y="6" width="2" height="3" fill="#3B1E0E"></rect>
+            <rect x="62" y="9" width="2" height="3" fill="#3B1E0E"></rect>
+            <rect x="64" y="9" width="2" height="2" fill="#CBD3DA"></rect>
+          </g>
+
+          <!-- LETTER 3: U (slightly lower) -->
+          <g transform="translate(0, 2)">
+            <!-- Dark Brown Outer Ink -->
+            <rect x="78" y="2" width="36" height="44" fill="#3B1E0E"></rect>
+            <!-- Gold Outline -->
+            <rect x="80" y="4" width="32" height="40" fill="#F4B41B"></rect>
+            <rect x="80" y="4" width="12" height="2" fill="#FFFDF5"></rect>
+            <rect x="100" y="4" width="12" height="2" fill="#FFFDF5"></rect>
+            <!-- Stone Block Inner Fill -->
+            <rect x="82" y="6" width="28" height="36" fill="#9BA5AE"></rect>
+            <!-- Carve Out U Center -->
+            <rect x="92" y="4" width="8" height="30" fill="#3B1E0E"></rect>
+            <rect x="90" y="2" width="12" height="2" fill="#3B1E0E"></rect>
+            <!-- Gold Inner Rim -->
+            <rect x="90" y="6" width="2" height="28" fill="#F4B41B"></rect>
+            <rect x="100" y="6" width="2" height="28" fill="#F4B41B"></rect>
+            <rect x="90" y="32" width="12" height="2" fill="#F4B41B"></rect>
+            <!-- Stone Bevels -->
+            <rect x="82" y="6" width="2" height="36" fill="#CBD3DA"></rect>
+            <rect x="82" y="6" width="8" height="2" fill="#CBD3DA"></rect>
+            <rect x="102" y="6" width="8" height="2" fill="#CBD3DA"></rect>
+            <rect x="82" y="40" width="28" height="2" fill="#5D6872"></rect>
+            <rect x="108" y="6" width="2" height="36" fill="#5D6872"></rect>
+          </g>
+
+          <!-- LETTER 4: T (tilted slightly up) -->
+          <g transform="translate(0, 0)">
+            <!-- Dark Brown Outer Ink -->
+            <rect x="118" y="2" width="38" height="14" fill="#3B1E0E"></rect>
+            <rect x="129" y="16" width="16" height="30" fill="#3B1E0E"></rect>
+            <!-- Gold Outline -->
+            <rect x="120" y="4" width="34" height="10" fill="#F4B41B"></rect>
+            <rect x="131" y="14" width="12" height="30" fill="#F4B41B"></rect>
+            <rect x="120" y="4" width="34" height="2" fill="#FFFDF5"></rect>
+            <rect x="120" y="12" width="11" height="2" fill="#9B7000"></rect>
+            <rect x="143" y="12" width="11" height="2" fill="#9B7000"></rect>
+            <!-- Stone Block Inner Fill -->
+            <rect x="122" y="6" width="30" height="6" fill="#9BA5AE"></rect>
+            <rect x="133" y="12" width="8" height="30" fill="#9BA5AE"></rect>
+            <!-- Stone Bevels -->
+            <rect x="122" y="6" width="30" height="2" fill="#CBD3DA"></rect>
+            <rect x="133" y="12" width="2" height="30" fill="#CBD3DA"></rect>
+            <rect x="139" y="12" width="2" height="30" fill="#5D6872"></rect>
+            <rect x="133" y="40" width="8" height="2" fill="#5D6872"></rect>
+            <!-- Small Stone Crack Detail -->
+            <rect x="137" y="22" width="2" height="2" fill="#3B1E0E"></rect>
+            <rect x="135" y="24" width="2" height="2" fill="#3B1E0E"></rect>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Grass Strip with Running Courier (Red Scarf + Backpack), Bushes & Flowers -->
+      <div class="relative w-full max-w-xs mt-gutter-sm flex flex-col items-center">
+        <!-- Sprite Layer Sitting Directly on the Grass Strip -->
+        <div class="w-full flex items-end justify-between px-gutter-md -mb-1 relative z-10">
+          <!-- Left Pixel Bush + Flower -->
+          <svg width="44" height="24" viewBox="0 0 22 12" shape-rendering="crispEdges" aria-hidden="true">
+            <!-- Bush -->
+            <rect x="2" y="5" width="12" height="7" fill="#3B1E0E"></rect>
+            <rect x="4" y="3" width="8" height="9" fill="#3B1E0E"></rect>
+            <rect x="3" y="6" width="10" height="5" fill="#2E8B22"></rect>
+            <rect x="5" y="4" width="6" height="6" fill="#48B534"></rect>
+            <rect x="6" y="5" width="3" height="2" fill="#73DE61"></rect>
+            <!-- Tiny Flower -->
+            <rect x="17" y="8" width="1" height="4" fill="#2E8B22"></rect>
+            <rect x="16" y="6" width="3" height="2" fill="#FFFDF5"></rect>
+            <rect x="17" y="6" width="1" height="2" fill="#F4B41B"></rect>
+          </svg>
+
+          <!-- Tiny Courier Character with Red Scarf & Backpack Running -->
+          <div class="animate-courier" aria-label="Pixel art courier character with red scarf and backpack running">
+            <svg width="44" height="44" viewBox="0 0 16 16" shape-rendering="crispEdges">
+              <!-- Flowing Red Scarf Tail -->
+              <rect x="1" y="6" width="4" height="2" fill="#3B1E0E"></rect>
+              <rect x="2" y="6" width="3" height="1" fill="#D92B2B"></rect>
+              <rect x="0" y="7" width="3" height="2" fill="#3B1E0E"></rect>
+              <rect x="1" y="7" width="2" height="1" fill="#D92B2B"></rect>
+              <!-- Backpack -->
+              <rect x="3" y="6" width="4" height="5" fill="#3B1E0E"></rect>
+              <rect x="4" y="7" width="2" height="3" fill="#C97A34"></rect>
+              <rect x="4" y="8" width="1" height="1" fill="#F4B41B"></rect>
+              <!-- Head & Cap -->
+              <rect x="6" y="1" width="6" height="5" fill="#3B1E0E"></rect>
+              <rect x="7" y="2" width="4" height="2" fill="#D95B16"></rect>
+              <rect x="10" y="3" width="3" height="1" fill="#3B1E0E"></rect>
+              <rect x="7" y="4" width="4" height="2" fill="#FFDBCD"></rect>
+              <rect x="10" y="4" width="1" height="1" fill="#3B1E0E"></rect>
+              <!-- Red Scarf Collar -->
+              <rect x="6" y="6" width="5" height="2" fill="#D92B2B"></rect>
+              <!-- Tunic Body -->
+              <rect x="6" y="8" width="5" height="3" fill="#3B1E0E"></rect>
+              <rect x="7" y="8" width="3" height="3" fill="#FFF4D6"></rect>
+              <rect x="9" y="8" width="2" height="2" fill="#FFDBCD"></rect>
+              <!-- Running Legs & Boots -->
+              <rect x="5" y="11" width="3" height="3" fill="#3B1E0E"></rect>
+              <rect x="6" y="11" width="1" height="2" fill="#5D6872"></rect>
+              <rect x="5" y="13" width="2" height="1" fill="#8C4918"></rect>
+              <rect x="9" y="11" width="3" height="2" fill="#3B1E0E"></rect>
+              <rect x="10" y="11" width="1" height="1" fill="#5D6872"></rect>
+              <rect x="10" y="12" width="2" height="1" fill="#8C4918"></rect>
+            </svg>
+          </div>
+
+          <!-- Right Pixel Flower & Bush -->
+          <svg width="44" height="24" viewBox="0 0 22 12" shape-rendering="crispEdges" aria-hidden="true">
+            <!-- Flower -->
+            <rect x="4" y="8" width="1" height="4" fill="#2E8B22"></rect>
+            <rect x="3" y="6" width="3" height="2" fill="#D95B16"></rect>
+            <rect x="4" y="6" width="1" height="2" fill="#F4B41B"></rect>
+            <!-- Bush -->
+            <rect x="9" y="6" width="10" height="6" fill="#3B1E0E"></rect>
+            <rect x="11" y="4" width="6" height="8" fill="#3B1E0E"></rect>
+            <rect x="10" y="7" width="8" height="4" fill="#2E8B22"></rect>
+            <rect x="12" y="5" width="4" height="5" fill="#48B534"></rect>
+            <rect x="13" y="5" width="2" height="2" fill="#73DE61"></rect>
+          </svg>
+        </div>
+
+        <!-- Pixel Grass Strip Platform -->
+        <div class="w-full border-4 border-dark-brown-outline rounded-none bg-wood-shadow" style="box-shadow: 4px 4px 0 #3B1E0E;">
+          <div class="h-3 bg-grass-green border-b-4 border-dark-brown-outline flex items-center justify-between px-gutter-sm">
+            <span class="w-2 h-1 bg-light-secondary-container"></span>
+            <span class="w-3 h-1 bg-light-secondary-container"></span>
+            <span class="w-2 h-1 bg-light-secondary-container"></span>
+            <span class="w-3 h-1 bg-light-secondary-container"></span>
+          </div>
+          <div class="h-3 bg-wood-fill flex items-center justify-around px-gutter-md">
+            <span class="w-2 h-1 bg-wood-shadow"></span>
+            <span class="w-2 h-1 bg-wood-shadow"></span>
+            <span class="w-2 h-1 bg-wood-shadow"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Menu: Wooden-Sign Buttons (Big START, Smaller DAILY RUN & OPTIONS) -->
+    <section class="relative z-10 flex flex-col items-center gap-gutter-md mb-gutter-md" aria-label="Main menu">
+      <!-- Big Wooden-Sign Primary Button: START -->
+      <button id="btn-start" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="pixel-sign-start tilt-left-2 w-full max-w-xs bg-cream-fill text-dark-brown-outline border-4 border-dark-brown-outline rounded-none px-gutter-xl py-gutter-md flex items-center justify-center gap-gutter-sm font-headline text-headline-lg uppercase transition-transform duration-state-change ease-state-change cursor-pointer">
+        <!-- Pixel Arrow Cursor -->
+        <svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" class="animate-cursor shrink-0">
+          <rect x="1" y="1" width="2" height="6" fill="#D95B16"></rect>
+          <rect x="3" y="2" width="2" height="4" fill="#D95B16"></rect>
+          <rect x="5" y="3" width="2" height="2" fill="#D95B16"></rect>
+        </svg>
+        <span data-design-text-token="headline-lg">START</span>
+      </button>
+
+      <!-- Smaller Wooden-Sign Secondary Buttons: DAILY RUN & OPTIONS -->
+      <div class="w-full max-w-xs grid grid-cols-2 gap-gutter-sm">
+        <button id="btn-daily" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="pixel-sign-wood tilt-right-1 bg-wood-fill text-dark-brown-outline border-4 border-dark-brown-outline rounded-none px-gutter-sm py-gutter-sm flex items-center justify-center font-label text-label-md uppercase transition-transform duration-state-change ease-state-change cursor-pointer">
+          <span data-design-text-token="label-md">DAILY RUN</span>
+        </button>
+
+        <button id="btn-options" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="pixel-sign-wood tilt-left-1 bg-wood-fill text-dark-brown-outline border-4 border-dark-brown-outline rounded-none px-gutter-sm py-gutter-sm flex items-center justify-center font-label text-label-md uppercase transition-transform duration-state-change ease-state-change cursor-pointer">
+          <span data-design-text-token="label-md">OPTIONS</span>
+        </button>
+      </div>
+
+      <!-- Subtle Interactive Status Toast (Hidden until button tap) -->
+      <div id="menu-status" role="status" aria-live="polite" class="hidden pixel-panel-cream bg-cream-fill border-4 border-dark-brown-outline rounded-none px-gutter-md py-gutter-xs">
+        <span id="menu-status-text" data-design-text-token="label-md" class="font-label text-label-md text-dark-brown-outline uppercase">READY</span>
+      </div>
+    </section>
+
+    <!-- Bottom Foreground Bushes & Flowers Strip -->
+    <footer class="relative z-10 flex items-end justify-between px-gutter-xs pt-gutter-xs" aria-hidden="true">
+      <svg width="72" height="28" viewBox="0 0 36 14" shape-rendering="crispEdges">
+        <rect x="2" y="6" width="16" height="8" fill="#3B1E0E"></rect>
+        <rect x="5" y="3" width="10" height="11" fill="#3B1E0E"></rect>
+        <rect x="3" y="7" width="14" height="6" fill="#2E8B22"></rect>
+        <rect x="6" y="4" width="8" height="8" fill="#48B534"></rect>
+        <rect x="7" y="5" width="4" height="2" fill="#73DE61"></rect>
+        <!-- Flowers -->
+        <rect x="23" y="9" width="2" height="5" fill="#2E8B22"></rect>
+        <rect x="21" y="6" width="6" height="3" fill="#FFFDF5"></rect>
+        <rect x="23" y="7" width="2" height="2" fill="#F4B41B"></rect>
+        <rect x="31" y="10" width="2" height="4" fill="#2E8B22"></rect>
+        <rect x="30" y="8" width="4" height="2" fill="#D92B2B"></rect>
+      </svg>
+
+      <span data-design-text-token="label-md" class="font-label text-label-md text-cream-fill bg-dark-brown-outline px-gutter-sm py-gutter-xs rounded-none">© 1994 TRUT</span>
+
+      <svg width="72" height="28" viewBox="0 0 36 14" shape-rendering="crispEdges">
+        <!-- Flowers -->
+        <rect x="4" y="10" width="2" height="4" fill="#2E8B22"></rect>
+        <rect x="3" y="8" width="4" height="2" fill="#F4B41B"></rect>
+        <rect x="11" y="9" width="2" height="5" fill="#2E8B22"></rect>
+        <rect x="9" y="6" width="6" height="3" fill="#D95B16"></rect>
+        <rect x="11" y="7" width="2" height="2" fill="#FFFDF5"></rect>
+        <!-- Bush -->
+        <rect x="18" y="6" width="16" height="8" fill="#3B1E0E"></rect>
+        <rect x="21" y="3" width="10" height="11" fill="#3B1E0E"></rect>
+        <rect x="19" y="7" width="14" height="6" fill="#2E8B22"></rect>
+        <rect x="22" y="4" width="8" height="8" fill="#48B534"></rect>
+        <rect x="23" y="5" width="4" height="2" fill="#73DE61"></rect>
+      </svg>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      var statusEl = document.getElementById('menu-status');
+      var statusText = document.getElementById('menu-status-text');
+      var timer = null;
+
+      function showStatus(msg) {
+        if (!statusEl || !statusText) return;
+        statusText.textContent = msg;
+        statusEl.classList.remove('hidden');
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () {
+          statusEl.classList.add('hidden');
+        }, 2000);
+      }
+
+      var btnStart = document.getElementById('btn-start');
+      var btnDaily = document.getElementById('btn-daily');
+      var btnOptions = document.getElementById('btn-options');
+
+      if (btnStart) btnStart.addEventListener('click', function () { showStatus('LOADING WORLD 1-1...'); });
+      if (btnDaily) btnDaily.addEventListener('click', function () { showStatus('DAILY SEED #142 READY'); });
+      if (btnOptions) btnOptions.addEventListener('click', function () { showStatus('SFX: ON  •  BGM: ON'); });
+    })();
+  </script>
+
+
+</body></html>

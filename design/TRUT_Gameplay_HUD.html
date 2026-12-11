@@ -1,0 +1,342 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRUT — Gameplay HUD</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e8430ef8a168b25b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sky-blue': '#5CC8FF',
+        'grass-green': '#48B534',
+        'brick-orange': '#D95B16',
+        'gold-coin': '#F4B41B',
+        'red-scarf': '#D92B2B',
+        'dark-brown-outline': '#3B1E0E',
+        'cream-fill': '#FFF4D6',
+        'bevel-light': '#FFFDF5',
+        'bevel-shadow': '#D4B483',
+        'wood-fill': '#C97A34',
+        'wood-highlight': '#E69B4F',
+        'wood-shadow': '#8C4918',
+        'stone-fill': '#9BA5AE',
+        'stone-highlight': '#CBD3DA',
+        'stone-shadow': '#5D6872',
+        'light-primary': '#9F3C00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C74E04',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#006E02',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8CF877',
+        'light-on-secondary-container': '#007303',
+        'light-tertiary': '#785600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#976D00',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FFF9EE',
+        'light-on-background': '#201B09',
+        'light-surface': '#FFF4D6',
+        'light-on-surface': '#3B1E0E',
+        'light-surface-container': '#F8EDD0',
+        'light-surface-container-high': '#EDE2C5',
+        'light-outline': '#3B1E0E',
+        'light-outline-variant': '#D4B483',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '0px',
+        'md': '0px',
+        'lg': '0px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Press Start 2P"', 'sans-serif'],
+        'headline': ['"Press Start 2P"', 'sans-serif'],
+        'title': ['"Press Start 2P"', 'sans-serif'],
+        'label': ['"Silkscreen"', 'sans-serif'],
+        'body': ['"Silkscreen"', 'sans-serif'],
+        'mono': ['"VT323"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['24px', { lineHeight: '24px', letterSpacing: '1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'sprite-step': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'sprite-step': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'steps(2, end)',
+        'sprite-step': 'steps(2, end)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;family=Silkscreen:wght@400;700&amp;family=VT323&amp;display=swap" rel="stylesheet">
+  <style>
+    .pixel-art {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* Chunky cream panel with 2-tone bevel and hard dark-brown pixel shadow */
+    .pixel-panel-cream {
+      box-shadow: inset 4px 4px 0 #FFFDF5, inset -4px -4px 0 #D4B483, 4px 4px 0 #3B1E0E;
+    }
+
+    /* Wooden plaque with 2-tone wood bevel and hard pixel shadow */
+    .pixel-plaque-wood {
+      box-shadow: inset 3px 3px 0 #E69B4F, inset -3px -3px 0 #8C4918, 4px 4px 0 #3B1E0E;
+    }
+
+    /* Pixel pause button with 2-tone bevel */
+    .pixel-btn-cream {
+      box-shadow: inset 3px 3px 0 #FFFDF5, inset -3px -3px 0 #D4B483, 4px 4px 0 #3B1E0E;
+    }
+    .pixel-btn-cream:active {
+      transform: translate(4px, 4px);
+      box-shadow: inset 3px 3px 0 #D4B483, inset -3px -3px 0 #FFFDF5;
+    }
+
+    /* Stepped 16-bit hint bob */
+    @keyframes hint-bob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-hint {
+      animation: hint-bob 640ms steps(2, end) infinite;
+    }
+
+    /* Slight uneven decorative placement */
+    .tilt-left-1 { transform: rotate(-1.5deg); }
+    .tilt-right-1 { transform: rotate(1.2deg); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-hint { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-sky-blue text-dark-brown-outline m-0 p-0">
+  <main id="playfield" class="relative min-h-screen w-full max-w-md mx-auto overflow-hidden flex flex-col justify-between select-none">
+
+    <!-- Full-bleed 16-bit Sunny Sky, Pixel Clouds, Rolling Green Hills & Distant Castle -->
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbSFOhediATinFTzZ_oU-JiCcByYmvZ0wB3nLt7lBWgxzcONqdxHct61a_rIxmDhMwBdb34ky21sC1VWNkG0_VzWrfhMERb26tDOaQkOYFJ4-1NJJ_3DU6eGXnSNScqggq57xvNOsmVfPl_AkAc2t7JaIMLRQoUaiH8lBNuA0qJxtTEMQPFuAmM5pxva-e10gy35qoTbBkHtnQd3mlGzzN913IO8nxfmRBdxvS5EUIxgBPTEL1IN86G1a7" alt="Bright sunny sky-blue pixel landscape with white clouds, green rolling hills, and a distant castle" class="pixel-art absolute inset-0 w-full h-full object-cover object-center z-0 pointer-events-none" data-stitch-original-src="d011eace6d22925f===../../images/snes_sky_hills_bg.jpg">
+
+    <!-- Top HUD: Coin Counter (Left), Distance Wooden Plaque (Center), Pause Button (Right) -->
+    <header class="relative z-10 flex items-start justify-between gap-gutter-xs px-gutter-md pt-gutter-lg">
+
+      <!-- Top Left: Coin Counter with Gold Coin Icon -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="pixel-panel-cream tilt-left-1 bg-cream-fill border-4 border-dark-brown-outline rounded-none px-gutter-sm py-gutter-xs flex items-center gap-gutter-xs shrink-0" aria-label="Coins collected">
+        <svg width="20" height="20" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true" class="shrink-0">
+          <rect x="3" y="1" width="6" height="1" fill="#3B1E0E"></rect>
+          <rect x="2" y="2" width="1" height="2" fill="#3B1E0E"></rect>
+          <rect x="9" y="2" width="1" height="2" fill="#3B1E0E"></rect>
+          <rect x="1" y="4" width="1" height="4" fill="#3B1E0E"></rect>
+          <rect x="10" y="4" width="1" height="4" fill="#3B1E0E"></rect>
+          <rect x="2" y="8" width="1" height="2" fill="#3B1E0E"></rect>
+          <rect x="9" y="8" width="1" height="2" fill="#3B1E0E"></rect>
+          <rect x="3" y="10" width="6" height="1" fill="#3B1E0E"></rect>
+          <rect x="3" y="2" width="6" height="8" fill="#F4B41B"></rect>
+          <rect x="2" y="4" width="8" height="4" fill="#F4B41B"></rect>
+          <rect x="3" y="3" width="2" height="2" fill="#FFFDF5"></rect>
+          <rect x="5" y="4" width="2" height="4" fill="#9B7000"></rect>
+          <rect x="5" y="4" width="1" height="4" fill="#FFFDF5"></rect>
+        </svg>
+        <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-dark-brown-outline tabular-nums leading-none">014</span>
+      </article>
+
+      <!-- Top Center: Distance Counter in Small Wooden Plaque -->
+      <div class="pixel-plaque-wood bg-wood-fill border-4 border-dark-brown-outline rounded-none px-gutter-md py-gutter-xs flex items-center gap-gutter-sm shrink-0" aria-label="Distance traveled">
+        <span class="inline-block w-1.5 h-1.5 bg-dark-brown-outline" aria-hidden="true"></span>
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-brown-outline tabular-nums leading-none">128M</span>
+        <span class="inline-block w-1.5 h-1.5 bg-dark-brown-outline" aria-hidden="true"></span>
+      </div>
+
+      <!-- Top Right: Pixel Pause Icon Button -->
+      <button id="btn-pause" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Pause game" class="pixel-btn-cream tilt-right-1 bg-cream-fill text-dark-brown-outline border-4 border-dark-brown-outline rounded-none p-gutter-xs transition-transform duration-state-change ease-state-change cursor-pointer shrink-0">
+        <svg id="icon-pause" width="20" height="20" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="2" y="1" width="2" height="8" fill="#3B1E0E"></rect>
+          <rect x="6" y="1" width="2" height="8" fill="#3B1E0E"></rect>
+          <rect x="2" y="1" width="1" height="7" fill="#D95B16"></rect>
+          <rect x="6" y="1" width="1" height="7" fill="#D95B16"></rect>
+        </svg>
+      </button>
+
+    </header>
+
+    <!-- Empty Middle for Gameplay (with optional Pause Overlay when toggled) -->
+    <section class="relative z-10 flex-1 flex flex-col items-center justify-center px-gutter-md" aria-label="Gameplay area">
+      <div id="pause-banner" role="status" aria-live="polite" class="hidden pixel-panel-cream bg-cream-fill border-4 border-dark-brown-outline rounded-none px-gutter-lg py-gutter-md flex flex-col items-center gap-gutter-xs">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-brown-outline uppercase">PAUSED</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase">TAP PAUSE TO RESUME</span>
+      </div>
+    </section>
+
+    <!-- Bottom Area: Small "TAP TO JUMP" Hint + Ground Strip of Grass & Dirt Blocks -->
+    <footer class="relative z-10 flex flex-col items-center w-full">
+
+      <!-- Small "TAP TO JUMP" Hint -->
+      <div id="jump-hint" class="animate-hint mb-gutter-md">
+        <div class="pixel-panel-cream bg-cream-fill border-4 border-dark-brown-outline rounded-none px-gutter-md py-gutter-xs flex items-center gap-gutter-xs">
+          <svg width="12" height="12" viewBox="0 0 6 6" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="2" y="1" width="2" height="1" fill="#D95B16"></rect>
+            <rect x="1" y="2" width="4" height="1" fill="#D95B16"></rect>
+            <rect x="2" y="3" width="2" height="2" fill="#D95B16"></rect>
+          </svg>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-brown-outline uppercase">TAP TO JUMP</span>
+        </div>
+      </div>
+
+      <!-- Ground Strip of Grass and Dirt Blocks -->
+      <div class="w-full border-t-4 border-dark-brown-outline" aria-hidden="true">
+        <svg viewBox="0 0 195 36" class="w-full h-auto block" shape-rendering="crispEdges" preserveAspectRatio="none">
+          <!-- Grass Top Highlight & Body -->
+          <rect x="0" y="0" width="195" height="2" fill="#73DE61"></rect>
+          <rect x="0" y="2" width="195" height="6" fill="#48B534"></rect>
+          <!-- Grass Overhang Teeth -->
+          <rect x="0" y="8" width="195" height="2" fill="#2E8B22"></rect>
+          <rect x="6" y="10" width="8" height="2" fill="#2E8B22"></rect>
+          <rect x="24" y="10" width="10" height="2" fill="#2E8B22"></rect>
+          <rect x="48" y="10" width="8" height="2" fill="#2E8B22"></rect>
+          <rect x="72" y="10" width="12" height="2" fill="#2E8B22"></rect>
+          <rect x="98" y="10" width="8" height="2" fill="#2E8B22"></rect>
+          <rect x="122" y="10" width="10" height="2" fill="#2E8B22"></rect>
+          <rect x="148" y="10" width="10" height="2" fill="#2E8B22"></rect>
+          <rect x="174" y="10" width="12" height="2" fill="#2E8B22"></rect>
+
+          <!-- Dirt Block Base -->
+          <rect x="0" y="12" width="195" height="24" fill="#8C4918"></rect>
+          <!-- Dirt Block Grid / Repeating Brick Pattern -->
+          <rect x="0" y="12" width="195" height="2" fill="#3B1E0E"></rect>
+          <rect x="0" y="24" width="195" height="2" fill="#3B1E0E"></rect>
+
+          <!-- Dirt Block Highlights & Pebbles (Row 1) -->
+          <g fill="#C97A34">
+            <rect x="2" y="15" width="18" height="7"></rect>
+            <rect x="26" y="15" width="18" height="7"></rect>
+            <rect x="50" y="15" width="18" height="7"></rect>
+            <rect x="74" y="15" width="18" height="7"></rect>
+            <rect x="98" y="15" width="18" height="7"></rect>
+            <rect x="122" y="15" width="18" height="7"></rect>
+            <rect x="146" y="15" width="18" height="7"></rect>
+            <rect x="170" y="15" width="22" height="7"></rect>
+          </g>
+          <!-- Vertical Dirt Block Seams (Row 1) -->
+          <g fill="#3B1E0E">
+            <rect x="22" y="14" width="2" height="10"></rect>
+            <rect x="46" y="14" width="2" height="10"></rect>
+            <rect x="70" y="14" width="2" height="10"></rect>
+            <rect x="94" y="14" width="2" height="10"></rect>
+            <rect x="118" y="14" width="2" height="10"></rect>
+            <rect x="142" y="14" width="2" height="10"></rect>
+            <rect x="166" y="14" width="2" height="10"></rect>
+          </g>
+
+          <!-- Dirt Block Highlights (Row 2, offset brick) -->
+          <g fill="#C97A34">
+            <rect x="0" y="27" width="9" height="7"></rect>
+            <rect x="14" y="27" width="18" height="7"></rect>
+            <rect x="38" y="27" width="18" height="7"></rect>
+            <rect x="62" y="27" width="18" height="7"></rect>
+            <rect x="86" y="27" width="18" height="7"></rect>
+            <rect x="110" y="27" width="18" height="7"></rect>
+            <rect x="134" y="27" width="18" height="7"></rect>
+            <rect x="158" y="27" width="18" height="7"></rect>
+            <rect x="182" y="27" width="13" height="7"></rect>
+          </g>
+          <!-- Vertical Dirt Block Seams (Row 2) -->
+          <g fill="#3B1E0E">
+            <rect x="10" y="26" width="2" height="10"></rect>
+            <rect x="34" y="26" width="2" height="10"></rect>
+            <rect x="58" y="26" width="2" height="10"></rect>
+            <rect x="82" y="26" width="2" height="10"></rect>
+            <rect x="106" y="26" width="2" height="10"></rect>
+            <rect x="130" y="26" width="2" height="10"></rect>
+            <rect x="154" y="26" width="2" height="10"></rect>
+            <rect x="178" y="26" width="2" height="10"></rect>
+          </g>
+
+          <!-- Tiny Dirt Pebbles -->
+          <g fill="#5D2E0E">
+            <rect x="6" y="17" width="3" height="2"></rect>
+            <rect x="32" y="19" width="2" height="2"></rect>
+            <rect x="58" y="16" width="3" height="2"></rect>
+            <rect x="82" y="18" width="2" height="2"></rect>
+            <rect x="108" y="17" width="3" height="2"></rect>
+            <rect x="132" y="19" width="2" height="2"></rect>
+            <rect x="156" y="17" width="3" height="2"></rect>
+            <rect x="180" y="18" width="2" height="2"></rect>
+            <rect x="20" y="29" width="3" height="2"></rect>
+            <rect x="68" y="30" width="2" height="2"></rect>
+            <rect x="116" y="29" width="3" height="2"></rect>
+            <rect x="164" y="30" width="2" height="2"></rect>
+          </g>
+        </svg>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      var btnPause = document.getElementById('btn-pause');
+      var pauseBanner = document.getElementById('pause-banner');
+      var jumpHint = document.getElementById('jump-hint');
+      var playfield = document.getElementById('playfield');
+      var paused = false;
+
+      if (btnPause && pauseBanner) {
+        btnPause.addEventListener('click', function (e) {
+          e.stopPropagation();
+          paused = !paused;
+          if (paused) {
+            pauseBanner.classList.remove('hidden');
+          } else {
+            pauseBanner.classList.add('hidden');
+          }
+        });
+      }
+
+      if (playfield && jumpHint) {
+        playfield.addEventListener('click', function () {
+          if (!paused) {
+            jumpHint.classList.add('opacity-60');
+            setTimeout(function () {
+              jumpHint.classList.remove('opacity-60');
+            }, 160);
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

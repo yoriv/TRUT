@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRUT — Game Over</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e8430ef8a168b25b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sky-blue': '#5CC8FF',
+        'grass-green': '#48B534',
+        'brick-orange': '#D95B16',
+        'gold-coin': '#F4B41B',
+        'red-scarf': '#D92B2B',
+        'dark-brown-outline': '#3B1E0E',
+        'cream-fill': '#FFF4D6',
+        'bevel-light': '#FFFDF5',
+        'bevel-shadow': '#D4B483',
+        'wood-fill': '#C97A34',
+        'wood-highlight': '#E69B4F',
+        'wood-shadow': '#8C4918',
+        'stone-fill': '#9BA5AE',
+        'stone-highlight': '#CBD3DA',
+        'stone-shadow': '#5D6872',
+        'light-primary': '#9F3C00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C74E04',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#006E02',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8CF877',
+        'light-on-secondary-container': '#007303',
+        'light-tertiary': '#785600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#976D00',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FFF9EE',
+        'light-on-background': '#201B09',
+        'light-surface': '#FFF4D6',
+        'light-on-surface': '#3B1E0E',
+        'light-surface-container': '#F8EDD0',
+        'light-surface-container-high': '#EDE2C5',
+        'light-outline': '#3B1E0E',
+        'light-outline-variant': '#D4B483',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '0px',
+        'md': '0px',
+        'lg': '0px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Press Start 2P"', 'sans-serif'],
+        'headline': ['"Press Start 2P"', 'sans-serif'],
+        'title': ['"Press Start 2P"', 'sans-serif'],
+        'label': ['"Silkscreen"', 'sans-serif'],
+        'body': ['"Silkscreen"', 'sans-serif'],
+        'mono': ['"VT323"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['24px', { lineHeight: '24px', letterSpacing: '1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'sprite-step': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'sprite-step': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'steps(2, end)',
+        'sprite-step': 'steps(2, end)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;family=Silkscreen:wght@400;700&amp;family=VT323&amp;display=swap" rel="stylesheet">
+  <style>
+    .pixel-art {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* Chunky cream panel with 2-tone bevel and hard dark-brown pixel shadow */
+    .pixel-panel-cream {
+      box-shadow: inset 4px 4px 0 #FFFDF5, inset -4px -4px 0 #D4B483, 4px 4px 0 #3B1E0E;
+    }
+
+    /* Gold ribbon with 2-tone bevel */
+    .pixel-ribbon-gold {
+      box-shadow: inset 3px 3px 0 #FFDEA5, inset -3px -3px 0 #9B7000, 3px 3px 0 #3B1E0E;
+    }
+
+    /* Big RETRY wooden-framed cream sign button */
+    .pixel-sign-start {
+      box-shadow: inset 4px 4px 0 #FFFDF5, inset -4px -4px 0 #D4B483, 6px 6px 0 #3B1E0E;
+    }
+    .pixel-sign-start:active {
+      transform: translate(4px, 4px);
+      box-shadow: inset 4px 4px 0 #D4B483, inset -4px -4px 0 #FFFDF5, 2px 2px 0 #3B1E0E;
+    }
+
+    /* Smaller HOME wooden-sign button */
+    .pixel-sign-wood {
+      box-shadow: inset 3px 3px 0 #E69B4F, inset -3px -3px 0 #8C4918, 4px 4px 0 #3B1E0E;
+    }
+    .pixel-sign-wood:active {
+      transform: translate(4px, 4px);
+      box-shadow: inset 3px 3px 0 #8C4918, inset -3px -3px 0 #E69B4F;
+    }
+
+    /* Distinct green ticket button for CONTINUE (WATCH AD) */
+    .pixel-btn-ad {
+      box-shadow: inset 3px 3px 0 #CAFFB9, inset -3px -3px 0 #3BA52F, 4px 4px 0 #3B1E0E;
+    }
+    .pixel-btn-ad:active {
+      transform: translate(4px, 4px);
+      box-shadow: inset 3px 3px 0 #3BA52F, inset -3px -3px 0 #CAFFB9;
+    }
+
+    /* Stepped 16-bit animations */
+    @keyframes stars-orbit {
+      0%, 100% { transform: translateX(-3px) translateY(0px); }
+      50% { transform: translateX(3px) translateY(-2px); }
+    }
+    @keyframes cursor-blink {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(4px); }
+    }
+    .animate-stars {
+      animation: stars-orbit 420ms steps(2, end) infinite;
+    }
+    .animate-cursor {
+      animation: cursor-blink 480ms steps(2, end) infinite;
+    }
+
+    .tilt-left-1 { transform: rotate(-1.5deg); }
+    .tilt-right-1 { transform: rotate(1.2deg); }
+    .tilt-left-2 { transform: rotate(-0.8deg); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-stars, .animate-cursor { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-sky-blue text-dark-brown-outline m-0 p-0">
+  <main class="relative min-h-screen w-full max-w-md mx-auto overflow-hidden flex flex-col justify-between px-gutter-md py-gutter-lg select-none">
+
+    <!-- Full-bleed 16-bit Sunny Sky, Pixel Clouds, Rolling Green Hills & Distant Castle -->
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbSFOhediATinFTzZ_oU-JiCcByYmvZ0wB3nLt7lBWgxzcONqdxHct61a_rIxmDhMwBdb34ky21sC1VWNkG0_VzWrfhMERb26tDOaQkOYFJ4-1NJJ_3DU6eGXnSNScqggq57xvNOsmVfPl_AkAc2t7JaIMLRQoUaiH8lBNuA0qJxtTEMQPFuAmM5pxva-e10gy35qoTbBkHtnQd3mlGzzN913IO8nxfmRBdxvS5EUIxgBPTEL1IN86G1a7" alt="Bright sunny sky-blue pixel landscape with white clouds, green rolling hills, and a distant castle" class="pixel-art absolute inset-0 w-full h-full object-cover object-center z-0 pointer-events-none" data-stitch-original-src="d011eace6d22925f===../../images/snes_sky_hills_bg.jpg">
+
+    <!-- Top: Torn Banner with Red "OOPS!" Heading -->
+    <header class="relative z-10 flex flex-col items-center pt-gutter-xs">
+      <div class="relative tilt-left-1 flex items-center justify-center">
+        <!-- Pixel Torn Banner SVG Background -->
+        <svg width="260" height="72" viewBox="0 0 130 36" shape-rendering="crispEdges" aria-hidden="true" class="block">
+          <!-- Hard Drop Shadow -->
+          <g transform="translate(2, 2)" fill="#3B1E0E">
+            <rect x="6" y="4" width="118" height="28"></rect>
+            <rect x="2" y="8" width="4" height="20"></rect>
+            <rect x="124" y="8" width="4" height="20"></rect>
+          </g>
+          <!-- Outer Dark-Brown Ink with Torn Notches -->
+          <rect x="6" y="2" width="118" height="30" fill="#3B1E0E"></rect>
+          <rect x="2" y="6" width="4" height="22" fill="#3B1E0E"></rect>
+          <rect x="124" y="6" width="4" height="22" fill="#3B1E0E"></rect>
+          <!-- Torn Notch Cutouts -->
+          <rect x="18" y="2" width="4" height="3" fill="#5CC8FF"></rect>
+          <rect x="96" y="29" width="5" height="3" fill="#5CC8FF"></rect>
+          <rect x="34" y="29" width="4" height="3" fill="#5CC8FF"></rect>
+          <!-- Cream Banner Fill -->
+          <rect x="8" y="4" width="114" height="26" fill="#FFF4D6"></rect>
+          <rect x="4" y="8" width="4" height="18" fill="#FFF4D6"></rect>
+          <rect x="122" y="8" width="4" height="18" fill="#FFF4D6"></rect>
+          <!-- 2-Tone Bevel -->
+          <rect x="8" y="4" width="114" height="2" fill="#FFFDF5"></rect>
+          <rect x="8" y="28" width="114" height="2" fill="#D4B483"></rect>
+          <!-- Torn Bite Overlays -->
+          <rect x="18" y="4" width="4" height="2" fill="#3B1E0E"></rect>
+          <rect x="34" y="28" width="4" height="2" fill="#3B1E0E"></rect>
+          <rect x="96" y="28" width="5" height="2" fill="#3B1E0E"></rect>
+          <!-- Left & Right Torn Edge Teeth -->
+          <rect x="4" y="12" width="2" height="4" fill="#3B1E0E"></rect>
+          <rect x="124" y="16" width="2" height="4" fill="#3B1E0E"></rect>
+        </svg>
+        <h1 data-design-text-token="display-lg-mobile" class="absolute font-display text-display-lg-mobile text-light-error uppercase tracking-normal">OOPS!</h1>
+      </div>
+    </header>
+
+    <!-- Middle: Knocked-Down Hero with Circling Stars + Distance Panel with Gold "NEW BEST!" Ribbon -->
+    <section class="relative z-10 flex flex-col items-center gap-gutter-sm my-gutter-xs" aria-label="Run results">
+
+      <!-- Knocked-Down Courier Character with Stars Circling Head -->
+      <div class="relative flex flex-col items-center" aria-label="Courier character knocked down with stars circling head">
+        <!-- Circling Pixel Stars -->
+        <div class="animate-stars -mb-2 z-10">
+          <svg width="88" height="24" viewBox="0 0 44 12" shape-rendering="crispEdges" aria-hidden="true">
+            <!-- Left Star -->
+            <rect x="4" y="4" width="4" height="4" fill="#F4B41B"></rect>
+            <rect x="5" y="2" width="2" height="8" fill="#F4B41B"></rect>
+            <rect x="3" y="5" width="6" height="2" fill="#F4B41B"></rect>
+            <rect x="5" y="5" width="2" height="2" fill="#FFFDF5"></rect>
+            <!-- Top Center Star -->
+            <rect x="20" y="1" width="4" height="4" fill="#F4B41B"></rect>
+            <rect x="21" y="0" width="2" height="6" fill="#F4B41B"></rect>
+            <rect x="19" y="2" width="6" height="2" fill="#F4B41B"></rect>
+            <rect x="21" y="2" width="2" height="2" fill="#FFFDF5"></rect>
+            <!-- Right Star -->
+            <rect x="35" y="5" width="4" height="4" fill="#F4B41B"></rect>
+            <rect x="36" y="3" width="2" height="8" fill="#F4B41B"></rect>
+            <rect x="34" y="6" width="6" height="2" fill="#F4B41B"></rect>
+            <rect x="36" y="6" width="2" height="2" fill="#FFFDF5"></rect>
+          </svg>
+        </div>
+
+        <!-- Knocked-Down Courier Sprite on Grass Patch -->
+        <svg width="108" height="48" viewBox="0 0 27 12" shape-rendering="crispEdges" aria-hidden="true">
+          <!-- Grass Patch Under Hero -->
+          <rect x="2" y="9" width="23" height="3" fill="#3B1E0E"></rect>
+          <rect x="3" y="9" width="21" height="2" fill="#48B534"></rect>
+          <rect x="4" y="9" width="19" height="1" fill="#73DE61"></rect>
+          <!-- Knocked-Down Boots & Legs (Left) -->
+          <rect x="4" y="6" width="5" height="3" fill="#3B1E0E"></rect>
+          <rect x="4" y="6" width="2" height="2" fill="#8C4918"></rect>
+          <rect x="6" y="7" width="3" height="1" fill="#5D6872"></rect>
+          <!-- Backpack on Back -->
+          <rect x="9" y="3" width="5" height="4" fill="#3B1E0E"></rect>
+          <rect x="10" y="4" width="3" height="2" fill="#C97A34"></rect>
+          <rect x="11" y="4" width="1" height="1" fill="#F4B41B"></rect>
+          <!-- Tunic Body Lying Flat -->
+          <rect x="9" y="6" width="7" height="3" fill="#3B1E0E"></rect>
+          <rect x="10" y="6" width="5" height="2" fill="#FFF4D6"></rect>
+          <!-- Red Scarf Draped -->
+          <rect x="14" y="5" width="3" height="4" fill="#D92B2B"></rect>
+          <rect x="13" y="8" width="2" height="1" fill="#D92B2B"></rect>
+          <!-- Head & Cap Tilted Sideways -->
+          <rect x="17" y="4" width="5" height="5" fill="#3B1E0E"></rect>
+          <rect x="18" y="5" width="3" height="3" fill="#FFDBCD"></rect>
+          <rect x="19" y="6" width="1" height="1" fill="#3B1E0E"></rect>
+          <rect x="21" y="4" width="2" height="4" fill="#D95B16"></rect>
+        </svg>
+      </div>
+
+      <!-- Distance Card with Overlapping Gold "NEW BEST!" Ribbon -->
+      <div class="relative w-full max-w-xs pt-gutter-sm">
+        <!-- Gold "NEW BEST!" Ribbon -->
+        <div class="relative z-20 flex justify-center -mb-3">
+          <div class="pixel-ribbon-gold tilt-right-1 bg-gold-coin border-4 border-dark-brown-outline rounded-none px-gutter-md py-gutter-xs flex items-center gap-gutter-xs">
+            <svg width="14" height="14" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="3" y="0" width="2" height="8" fill="#3B1E0E"></rect>
+              <rect x="0" y="3" width="8" height="2" fill="#3B1E0E"></rect>
+              <rect x="3" y="1" width="2" height="6" fill="#FFFDF5"></rect>
+              <rect x="1" y="3" width="6" height="2" fill="#FFFDF5"></rect>
+            </svg>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-brown-outline uppercase">NEW BEST!</span>
+          </div>
+        </div>
+
+        <!-- Distance Reached Cream Panel -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="pixel-panel-cream bg-cream-fill border-4 border-dark-brown-outline rounded-none px-gutter-lg pt-gutter-lg pb-gutter-md flex flex-col items-center gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase">DISTANCE REACHED</span>
+          <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-dark-brown-outline tabular-nums">1,248M</span>
+          <div class="flex items-center gap-gutter-xs pt-gutter-xs border-t-2 border-bevel-shadow w-full justify-center">
+            <svg width="16" height="16" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="3" y="1" width="6" height="10" fill="#3B1E0E"></rect>
+              <rect x="1" y="3" width="10" height="6" fill="#3B1E0E"></rect>
+              <rect x="3" y="2" width="6" height="8" fill="#F4B41B"></rect>
+              <rect x="2" y="4" width="8" height="4" fill="#F4B41B"></rect>
+              <rect x="5" y="4" width="1" height="4" fill="#FFFDF5"></rect>
+            </svg>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-brown-outline tabular-nums">+42 COINS</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bottom Buttons: Big RETRY, Smaller HOME, and Distinct CONTINUE (WATCH AD) -->
+    <footer class="relative z-10 flex flex-col items-center gap-gutter-sm pb-gutter-xs" aria-label="Game over actions">
+      <!-- Big RETRY Sign (Most Prominent) -->
+      <button id="btn-retry" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="pixel-sign-start tilt-left-2 w-full max-w-xs bg-cream-fill text-dark-brown-outline border-4 border-dark-brown-outline rounded-none px-gutter-xl py-gutter-md flex items-center justify-center gap-gutter-sm font-headline text-headline-lg uppercase transition-transform duration-state-change ease-state-change cursor-pointer">
+        <svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" class="animate-cursor shrink-0">
+          <rect x="1" y="1" width="2" height="6" fill="#D95B16"></rect>
+          <rect x="3" y="2" width="2" height="4" fill="#D95B16"></rect>
+          <rect x="5" y="3" width="2" height="2" fill="#D95B16"></rect>
+        </svg>
+        <span data-design-text-token="headline-lg">RETRY</span>
+      </button>
+
+      <!-- Row: Smaller HOME Sign + Differently Styled CONTINUE (WATCH AD) -->
+      <div class="w-full max-w-xs flex flex-col items-center gap-gutter-sm">
+        <!-- Small CONTINUE (WATCH AD) Button Styled Differently (Green Ticket Style) -->
+        <button id="btn-watch-ad" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="pixel-btn-ad tilt-right-1 w-full bg-light-secondary-container text-dark-brown-outline border-4 border-dark-brown-outline rounded-none px-gutter-md py-gutter-sm flex items-center justify-center gap-gutter-xs font-label text-label-md uppercase transition-transform duration-state-change ease-state-change cursor-pointer">
+          <!-- Pixel Play/Film Icon -->
+          <svg width="16" height="14" viewBox="0 0 10 8" shape-rendering="crispEdges" aria-hidden="true" class="shrink-0">
+            <rect x="0" y="0" width="10" height="8" fill="#3B1E0E"></rect>
+            <rect x="1" y="1" width="8" height="6" fill="#FFFDF5"></rect>
+            <rect x="4" y="2" width="1" height="4" fill="#D95B16"></rect>
+            <rect x="5" y="3" width="2" height="2" fill="#D95B16"></rect>
+          </svg>
+          <span data-design-text-token="label-md">CONTINUE (WATCH AD)</span>
+        </button>
+
+        <!-- Smaller HOME Wooden Sign -->
+        <button id="btn-home" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="pixel-sign-wood bg-wood-fill text-dark-brown-outline border-4 border-dark-brown-outline rounded-none px-gutter-xl py-gutter-xs flex items-center justify-center font-label text-label-md uppercase transition-transform duration-state-change ease-state-change cursor-pointer">
+          <span data-design-text-token="label-md">HOME</span>
+        </button>
+      </div>
+
+      <!-- Status Toast -->
+      <div id="gameover-status" role="status" aria-live="polite" class="hidden pixel-panel-cream bg-cream-fill border-4 border-dark-brown-outline rounded-none px-gutter-md py-gutter-xs">
+        <span id="gameover-status-text" data-design-text-token="label-md" class="font-label text-label-md text-dark-brown-outline uppercase">RETRYING...</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      var statusEl = document.getElementById('gameover-status');
+      var statusText = document.getElementById('gameover-status-text');
+      var timer = null;
+
+      function showStatus(msg) {
+        if (!statusEl || !statusText) return;
+        statusText.textContent = msg;
+        statusEl.classList.remove('hidden');
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () {
+          statusEl.classList.add('hidden');
+        }, 1800);
+      }
+
+      var btnRetry = document.getElementById('btn-retry');
+      var btnAd = document.getElementById('btn-watch-ad');
+      var btnHome = document.getElementById('btn-home');
+
+      if (btnRetry) btnRetry.addEventListener('click', function () { showStatus('STARTING NEW RUN...'); });
+      if (btnAd) btnAd.addEventListener('click', function () { showStatus('REVIVING COURIER...'); });
+      if (btnHome) btnHome.addEventListener('click', function () { showStatus('RETURNING HOME...'); });
+    })();
+  </script>
+
+
+</body></html>

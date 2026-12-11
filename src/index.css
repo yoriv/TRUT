@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sky-blue: #5CC8FF;
+  --color-grass-green: #48B534;
+  --color-brick-orange: #D95B16;
+  --color-gold-coin: #F4B41B;
+  --color-red-scarf: #D92B2B;
+  --color-dark-brown-outline: #3B1E0E;
+  --color-cream-fill: #FFF4D6;
+  --color-bevel-light: #FFFDF5;
+  --color-bevel-shadow: #D4B483;
+  --color-wood-fill: #C97A34;
+  --color-wood-highlight: #E69B4F;
+  --color-wood-shadow: #8C4918;
+  --color-stone-fill: #9BA5AE;
+  --color-stone-highlight: #CBD3DA;
+  --color-stone-shadow: #5D6872;
+  --color-light-primary: #9F3C00;
+  --color-light-secondary: #006E02;
+  --color-light-secondary-container: #8CF877;
+  --color-light-error: #BA1A1A;
+  --color-light-surface-container: #F8EDD0;
+  --color-light-surface-container-high: #EDE2C5;
+
+  --font-display: "Press Start 2P", monospace;
+  --font-headline: "Press Start 2P", monospace;
+  --font-title: "Press Start 2P", monospace;
+  --font-label: "Silkscreen", monospace;
+  --font-body: "Silkscreen", monospace;
+  --font-mono: "VT323", monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Chunky cream panel with 2-tone bevel and hard dark-brown pixel shadow */
+.pixel-panel-cream {
+  box-shadow: inset 4px 4px 0 #FFFDF5, inset -4px -4px 0 #D4B483, 4px 4px 0 #3B1E0E;
+}
+
+/* Wooden sign button with 2-tone wood bevel and hard pixel shadow */
+.pixel-sign-wood {
+  box-shadow: inset 4px 4px 0 #E69B4F, inset -4px -4px 0 #8C4918, 4px 4px 0 #3B1E0E;
+}
+.pixel-sign-wood:active {
+  transform: translate(4px, 4px);
+  box-shadow: inset 4px 4px 0 #8C4918, inset -4px -4px 0 #E69B4F;
+}
+
+.pixel-btn-wood {
+  box-shadow: inset 3px 3px 0 #E69B4F, inset -3px -3px 0 #8C4918, 4px 4px 0 #3B1E0E;
+}
+.pixel-btn-wood:active {
+  transform: translate(4px, 4px);
+  box-shadow: inset 3px 3px 0 #8C4918, inset -3px -3px 0 #E69B4F;
+}
+
+.pixel-plaque-wood {
+  box-shadow: inset 3px 3px 0 #E69B4F, inset -3px -3px 0 #8C4918, 4px 4px 0 #3B1E0E;
+}
+
+.pixel-notice-board {
+  box-shadow: inset 4px 4px 0 #E69B4F, inset -4px -4px 0 #8C4918, 6px 6px 0 #3B1E0E;
+}
+
+/* Primary wooden-framed cream sign button */
+.pixel-sign-start {
+  box-shadow: inset 4px 4px 0 #FFFDF5, inset -4px -4px 0 #D4B483, 6px 6px 0 #3B1E0E;
+}
+.pixel-sign-start:active {
+  transform: translate(4px, 4px);
+  box-shadow: inset 4px 4px 0 #D4B483, inset -4px -4px 0 #FFFDF5, 2px 2px 0 #3B1E0E;
+}
+
+.pixel-btn-cream {
+  box-shadow: inset 3px 3px 0 #FFFDF5, inset -3px -3px 0 #D4B483, 4px 4px 0 #3B1E0E;
+}
+.pixel-btn-cream:active {
+  transform: translate(4px, 4px);
+  box-shadow: inset 3px 3px 0 #D4B483, inset -3px -3px 0 #FFFDF5;
+}
+
+/* Stone tablet with 2-tone stone bevel and hard dark-brown pixel shadow */
+.pixel-stone-tablet {
+  box-shadow: inset 4px 4px 0 #CBD3DA, inset -4px -4px 0 #5D6872, 6px 6px 0 #3B1E0E;
+}
+
+/* Gold ribbon with 2-tone bevel */
+.pixel-ribbon-gold {
+  box-shadow: inset 3px 3px 0 #FFDEA5, inset -3px -3px 0 #9B7000, 3px 3px 0 #3B1E0E;
+}
+
+/* Distinct green ticket button for CONTINUE (WATCH AD) */
+.pixel-btn-ad {
+  box-shadow: inset 3px 3px 0 #CAFFB9, inset -3px -3px 0 #3BA52F, 4px 4px 0 #3B1E0E;
+}
+.pixel-btn-ad:active {
+  transform: translate(4px, 4px);
+  box-shadow: inset 3px 3px 0 #3BA52F, inset -3px -3px 0 #CAFFB9;
+}
+
+/* Stepped 16-bit sprite animations */
+@keyframes courier-bob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes cursor-blink {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(4px); }
+}
+@keyframes hint-bob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes stars-orbit {
+  0%, 100% { transform: translateX(-3px) translateY(0px); }
+  50% { transform: translateX(3px) translateY(-2px); }
+}
+
+.animate-courier {
+  animation: courier-bob 320ms steps(2, end) infinite;
+}
+.animate-cursor {
+  animation: cursor-blink 480ms steps(2, end) infinite;
+}
+.animate-hint {
+  animation: hint-bob 640ms steps(2, end) infinite;
+}
+.animate-stars {
+  animation: stars-orbit 420ms steps(2, end) infinite;
+}
+
+/* Slight uneven decorative placement for authentic 16-bit charm */
+.tilt-left-1 { transform: rotate(-1.5deg); }
+.tilt-right-1 { transform: rotate(1.2deg); }
+.tilt-left-2 { transform: rotate(-0.8deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-courier,
+  .animate-cursor,
+  .animate-hint,
+  .animate-stars {
+    animation: none;
+  }
+}
